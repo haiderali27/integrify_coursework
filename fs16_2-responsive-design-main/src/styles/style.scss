@@ -1,0 +1,74 @@
+@use "./variables/colors";
+@use "./variables/fonts";
+
+@use "./extensions/backgrounds";
+@use "./extensions/btn-effects";
+
+@use "./functions/functions";
+
+@use "./components/header";
+@use "./components/footer";
+@use "./components/main";
+body {
+  margin: 0;
+  padding: 0;
+  /*  background-color: colors.$background-color; */
+  font-family: fonts.$font-stack;
+  background-color: colors.$background-color;
+  //background-color: functions.set-background-color(yellow);
+  //@extend .background-light; // work like a selector
+  /*  @include backgrounds.background-dark(
+    colors.$secondary-color
+  ); */ // invoke the method inside the selector
+}
+
+h1 {
+  color: darken(rgb(170, 246, 17), 20);
+}
+
+/* demo SASS challenge 1 */
+.btn {
+  padding: 0.5em;
+  border: none;
+
+  border-radius: 10px;
+  font-size: fonts.$font-small;
+  color: white;
+}
+
+
+.theme-section {
+  padding: 2em;
+  &__sub-header {
+    padding: 2em;
+  }
+  & h1 {
+    color: chocolate;
+  }
+  & div {
+    & button:first-child {
+      box-shadow: 10px 10px;
+    }
+  }
+}
+
+
+
+.color-palette {
+  display: flex;
+  &__color {
+    width: 3em;
+    height: 3em;
+    border: 1px solid black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  @for $i from 1 through 10 {
+    & div:nth-child(#{$i}) {
+      $bg-color: functions.change-bg-color($i);
+      background-color: $bg-color;
+      color: functions.change-text-color($bg-color);
+    }
+  }
+}

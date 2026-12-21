@@ -1,0 +1,30 @@
+@use "../variables/colors";
+
+@function set-background-color($base-color) {
+  @return darken($base-color, 20);
+}
+
+$colors: red, blue, green, yellow, purple;
+@function choose-color($index) {
+  @for $i from 1 to length($colors) + 1 {
+    @debug (nth($colors, $i));
+  }
+  @if $index < 1 or $index > 5 {
+    @warn "invalid index";
+    @return null;
+  } @else {
+    @return nth($colors, $index);
+  }
+}
+
+@function change-bg-color($index) {
+  @return lighten(colors.$base-color, $index * 8);
+}
+
+@function change-text-color($bg-color) {
+  @if (lightness($bg-color) > 65) {
+    @return black;
+  } @else {
+    @return white;
+  }
+}

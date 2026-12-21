@@ -1,0 +1,20 @@
+{
+  "name": "fs16-nodejs",
+  "version": "1.0.0",
+  "description": "Build a basic http server where you would have:",
+  "main": "index.js",
+  "scripts": {
+    "start": "nodemon --exec ts-node src/server.ts",
+    "build": "tsc"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@types/body-parser": "^1.19.4",
+    "body-parser": "^1.20.2",
+    "nodemon": "^3.0.1",
+    "ts-node": "^10.9.1",
+    "typescript": "^5.2.2"
+  }
+}

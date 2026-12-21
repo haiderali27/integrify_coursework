@@ -1,0 +1,128 @@
+@use "../variables/colors";
+@use "../extensions/btn-effects";
+
+.main-div{
+    
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    row-gap: 15em;
+    flex-direction: column;
+    & .main-div__seconditem{
+        margin: 0em 3em;
+        /*border: 1px solid white;*/
+        border-radius:1em;
+        margin-top: 10em;
+        width: 100%;
+        height: 100%;
+        transform: scale(0.9,15);
+        display: flex;
+        justify-content: center;
+        align-content: center;
+        background-color:aquamarine;
+        font-size: large;
+        @include btn-effects.hover-effect-divs(blue);
+    }
+    
+    & .main-div__firstitem{
+        margin: 0em 3em;
+        /*border: 1px solid white;*/
+        border-radius:1em;
+        margin-top: 10em;
+        width: 100%;
+        height: 100%;
+        transform: scale(0.9,3);
+        display: grid;
+        grid-template-columns: 2fr 1.8fr 1.8fr;
+        grid-gap: 0.5em;
+        place-items: center;
+        grid-template-areas: "firstitem seconditem forthitem"
+                            "firstitem thirditem fifthitem";
+
+        & div:nth-child(1){
+            display: flex;
+            justify-content: center;
+            align-content: flex-start;
+            width: 100%;
+            height: 100%;
+            border: 1px solid white;
+            border-radius:1em;
+            background-color: rgba(70, 3, 203, 0.704);
+            color: #fff;
+           grid-area: firstitem;
+           @include btn-effects.hover-effect-divs(blue);
+          }
+          div:nth-child(2) {
+            display: flex;
+            justify-content: center;
+            align-content: center;
+            width: 100%;
+            height: 100%;
+            border: 1px solid white;
+            border-radius:1em;
+            background-color: green;
+            color: #fff;
+            grid-area: seconditem;
+            @include btn-effects.hover-effect-divs(blue);
+          }
+          div:nth-child(3) {
+            display: flex;
+            justify-content: center;
+            align-content: center;
+            width: 100%;
+            height: 100%;
+            border: 1px solid white;
+            border-radius:1em;
+            background-color: blue;
+            color: white;
+            grid-area: thirditem;
+            @include btn-effects.hover-effect-divs(blue);
+          }
+          div:nth-child(4) {
+            display: flex;
+            justify-content: center;
+            align-content: center;
+            width: 100%;
+            height: 100%;
+            border: 1px solid white;
+            border-radius:1em;
+            background-color: yellow;
+            color: black;
+            grid-area: forthitem;
+            @include btn-effects.hover-effect-divs(blue);
+          }
+          div:nth-child(5) {
+            display: flex;
+            justify-content: center;
+            align-content: center;
+            width: 100%;
+            height: 100%;
+            border: 1px solid white;
+            border-radius:1em;
+            background-color: orange;
+            color: black;
+            grid-area: fifthitem;
+            @include btn-effects.hover-effect-divs(blue);
+          }
+    }
+    .left-center-text{
+
+        height: 100%; 
+        position: fixed; 
+        top: 0;
+        left: 0; 
+        display: flex;
+        align-items: center; 
+        justify-content: center;
+        transform-origin: left center; 
+        transform: rotate(-90deg); 
+       
+        & p{
+            color: #fff;
+            margin-top: 2.5em;
+            
+        }
+       
+    }
+}

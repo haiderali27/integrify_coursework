@@ -1,0 +1,11 @@
+@use "../variables/colors";
+
+@mixin background-dark($text-color) {
+  background-color: black;
+  color: $text-color;
+} // create a function-like method, which return the values inside
+
+.background-light {
+  background-color: colors.$background-light;
+  color: black;
+}

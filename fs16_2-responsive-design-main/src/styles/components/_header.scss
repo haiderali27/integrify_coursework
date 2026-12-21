@@ -1,0 +1,47 @@
+@use "../variables/colors";
+@use "../extensions/btn-effects";
+
+  .top-header{
+    background-color: colors.$header-color;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 0.1em solid #000;
+    color: #fff;
+   
+    & div {
+        font-size: 24px;
+      }
+      & button {
+        @include btn-effects.hover-effect(colors.$header-btn-color);
+        background-color: colors.$header-btn-color;
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+    }
+  }
+  .nav-list{
+    & .nav-list__main{
+        font-size: 2em;
+        color: #fff;
+        display: flex;
+        justify-content: space-around;
+        list-style: none;
+    }
+    
+    & .nav-list__sub{
+        font-size: 0.5em;
+        color: #fff;
+        display: flex;
+        justify-content: space-around;
+        list-style: none;
+    }
+    & .nav-list__sub li {
+        margin-right: 1em;
+        & a{
+            @include btn-effects.hover-effect-links(colors.$background-color);
+            color:#fff;
+            text-decoration: none;
+        }
+    }
+  }
